@@ -1,0 +1,29 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+# Never commit downloaded model weights, checkpoints, full source data, DBs, local user records
+*.joblib
+*.pkl
+*.pickle
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.lock
+*.log
+# Project-generated runtime folders
+data/
+historical_workspaces/
+evaluation_2026/
+# Local IDE/system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
