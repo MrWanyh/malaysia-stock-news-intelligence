@@ -11,7 +11,7 @@ A Python-based research and analytics system for collecting Malaysian business n
 - **End-to-end data workflow:** collection → grouping → company matching → sentiment → SQLite sync → market-reaction analysis.
 - **NLP / financial sentiment:** target-specific evidence, FinBERT and financial-event rules; the same article can affect different companies differently.
 - **Market-event analytics:** evaluate market-adjusted abnormal returns (AR) and cumulative abnormal returns (CAR).
-- **Machine learning:** ExtraTrees direction classifier developed on 2025 data and assessed on unseen 2026 data in an out-of-time evaluation; no post-test retraining.
+- **Machine learning:** ExtraTrees direction classifier selected under a revised 2025-only development protocol and evaluated on 2026 data using a locked model; the test script reports no training or tuning.
 - **User-facing BI:** Streamlit + Plotly dashboard for company intelligence, searchable stories, watchlists, prediction monitoring, model evaluation and refresh status.
 - **Operational tooling:** a six-stage daily refresh runner with logs, lock handling, status tracking, manual triggers and stage-resume support.
 
@@ -67,9 +67,9 @@ These are **real screenshots of the local Streamlit application**, cropped to fo
 
 ![Prediction Monitor showing signal counts and an example three-class classification](docs/screenshots/04_prediction_monitor.png)
 
-**5. Model evaluation** — 2025 model-development validation compared with the intended 2026 out-of-time test, including class-level recall. **Important:** the screenshot's metric values may be the dashboard's hard-coded fallback values; they have not been independently verified against the underlying evaluation audit JSON files.
+**5. Model evaluation** — 2025 model-development validation compared with the intended 2026 out-of-time test, including class-level recall. The displayed F1 values match the author-supplied evaluation audit records; the model has not been independently rerun.
 
-![Model Evaluation page displaying the ExtraTrees EXP1 comparison chart and evaluation metric cards; displayed values are not independently verified](docs/screenshots/05_model_evaluation.png)
+![Model Evaluation page displaying the ExtraTrees EXP1 comparison chart and evaluation metric cards; displayed F1 values match supplied audit records](docs/screenshots/05_model_evaluation.png)
 
 **Example interface counts, not model-performance metrics:** The selected dashboard period displayed 724 collected articles and 112 matched companies. The Prediction Monitor displayed 195 signals, including 28 UP, 149 NEUTRAL and 18 DOWN classifications. These counts do **not** establish predictive accuracy or investment profitability.
 
@@ -97,7 +97,21 @@ Visit `http://localhost:8522` if the browser does not open automatically.
 
 ## Results and evaluation
 
-The included dashboard implementation reads evaluation metrics from local audit JSON files; in their absence its code has fallback constants. The Model Evaluation screenshot displays 2025 validation F1 **0.3931**, 2026 test F1 **0.3708**, and majority-baseline F1 **0.3009**, but these are also the fallback values coded into the dashboard. **They are screenshot observations, not independently verified research results.** The 2025 model-development and 2026 one-shot test scripts document the intended research protocol. Confirm metric values against the actual audit JSON and evaluation artifacts before publishing numerical performance claims.
+The author-supplied Stage06D audit, final model-lock manifest and 2026 test audit report consistent model identity and evaluation metrics. The revised development protocol uses 2025 data (6,463 records); the final 2026 test uses 4,030 records from 2 January to 17 August 2026, after removing one overlapping training-group record.
+
+| Metric | 2025 validation | 2026 test | 2026 majority baseline |
+|---|---:|---:|---:|
+| Ground-truth-weighted Macro-F1 | 0.3931 | 0.3708 | 0.3009 |
+| Balanced accuracy (GT-weighted) | 43.51% | 39.07% | 33.33% |
+| UP recall | 24.87% | 23.84% | 0.00% |
+| DOWN recall | 35.07% | 21.38% | 0.00% |
+| NEUTRAL recall | 70.60% | 72.00% | 100.00% |
+
+**Key finding:** ExtraTrees EXP1 improved GT-weighted Macro-F1 by 0.0699 (23.21% relative) over the always-NEUTRAL baseline. Raw accuracy was lower than the baseline (62.85% vs 81.17%); 81.17% of test records were NEUTRAL. Directional recall remained limited, and validation-to-test performance declined. These results do not establish trading profitability.
+
+The final model was retained after none of five additional candidates met all predefined adoption criteria. The lock and test audits record the same model SHA-256. Earlier exploratory experiments used 2026 data; they were excluded from the revised protocol, but prior exposure limits claims of a completely untouched holdout.
+
+See [Model evaluation](docs/MODEL_EVALUATION.md) and [sanitized audit excerpts](docs/evidence/model_evaluation_audit_excerpt.json). Values were cross-checked against the author-supplied audit text, not independently reproduced from the model or prediction CSV. The dashboard may display fallback constants if runtime audit files are absent.
 
 ## Data provenance and limitations
 

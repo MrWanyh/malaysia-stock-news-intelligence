@@ -1,0 +1,81 @@
+{
+  "provenance": "Selected fields transcribed from three author-supplied audit texts; not original files. Local paths and unavailable NaN fields omitted. No independent execution or hash verification.",
+  "development_audit": {
+    "source": "stage06_2025_final_06d_audit_v1_1.json",
+    "status": "PASS",
+    "development_year": 2025,
+    "rows": 6463,
+    "effective_gt_weight": 5209.0,
+    "selected_candidate": "EXTRATREES_EXP1",
+    "selected_family": "ExtraTreesClassifier",
+    "weighted_macro_f1": 0.39306246733105016,
+    "balanced_accuracy": 0.43510782286680066,
+    "UP_recall": 0.24866783355117317,
+    "DOWN_recall": 0.3506958504567164,
+    "NEUTRAL_recall": 0.7059597845925117,
+    "directional_mean_recall": 0.29968184200394477,
+    "adoption_rule": {
+      "min_weighted_macro_f1": 0.39,
+      "min_balanced_accuracy": 0.43,
+      "min_directional_mean_recall": 0.35
+    },
+    "total_candidates": 5,
+    "eligible_06d_candidate_count": 0,
+    "adoption_decision": "KEEP_STAGE06A_V1_1_BASELINE",
+    "final_model_sha256": "c76b9d534573a159e031bfaa286e3582cbeaff55b33a513b1b8c30909844caed",
+    "created_at": "2026-08-29T13:19:40"
+  },
+  "lock_manifest": {
+    "source": "stage06_FINAL_pre2026_lock_after_06d_v1_1.json",
+    "model_sha256": "c76b9d534573a159e031bfaa286e3582cbeaff55b33a513b1b8c30909844caed",
+    "selected_candidate": "EXTRATREES_EXP1",
+    "2026_test_data_seen": false,
+    "all_2025_tuning_stopped": true,
+    "locked_at": "2026-08-29T13:19:40"
+  },
+  "test_audit": {
+    "source": "stage06_2026_one_shot_out_of_time_audit_v1.json",
+    "model_sha256": "c76b9d534573a159e031bfaa286e3582cbeaff55b33a513b1b8c30909844caed",
+    "model_training_in_this_script": false,
+    "model_tuning_in_this_script": false,
+    "post_test_tuning_permitted": false,
+    "revised_protocol_note": "The revised Stage06A-D model-development scripts did not read 2026 test data. Legacy earlier Stage06 experiments that used 2026 are treated as exploratory and are excluded from the revised 2025-only model-selection protocol.",
+    "dataset": {
+      "final_test_rows": 4030,
+      "training_group_overlap_rows_removed": 1,
+      "effective_gt_weight": 3178.5,
+      "test_period_min": "2026-01-02",
+      "test_period_max": "2026-08-17",
+      "raw_class_counts": {
+        "UP": 484,
+        "DOWN": 275,
+        "NEUTRAL": 3271
+      }
+    },
+    "model_metrics": {
+      "gt_weighted_macro_f1": 0.3708049161015127,
+      "raw_macro_f1": 0.3865553209871953,
+      "gt_weighted_accuracy": 0.6331602957369828,
+      "raw_accuracy": 0.6285359801488833,
+      "gt_weighted_balanced_accuracy": 0.3907284371239381,
+      "UP_recall": 0.23836565096952922,
+      "DOWN_recall": 0.21377887788778874,
+      "NEUTRAL_recall": 0.7200407825144949,
+      "directional_mean_recall": 0.22607226442865896
+    },
+    "majority_baseline": {
+      "label": "NEUTRAL",
+      "gt_weighted_macro_f1": 0.3009435047750542,
+      "raw_macro_f1": 0.2986805460439209,
+      "gt_weighted_accuracy": 0.822872424099418,
+      "raw_accuracy": 0.8116625310173697,
+      "gt_weighted_balanced_accuracy": 0.3333333333333333
+    },
+    "improvement_over_majority_baseline": {
+      "weighted_macro_f1_absolute": 0.06986141132645851,
+      "weighted_macro_f1_relative": 0.23214128305802018,
+      "balanced_accuracy_absolute": 0.05739510379060481
+    },
+    "completed_at": "2026-08-29T13:58:05"
+  }
+}

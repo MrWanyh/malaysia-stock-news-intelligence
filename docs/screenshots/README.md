@@ -14,6 +14,6 @@ Five cropped screenshots of the actual local Streamlit interface supplied by the
 
 - Only the sidebar and outer margins were cropped; the main content, labels, figures and chart values were not changed.
 - The original sidebar showed **`Intelligence Refresh: Status Failed`** at capture time. These images do not prove a successful daily refresh.
-- The evaluation screenshot displays F1 values of **0.3931 (2025 validation)**, **0.3708 (2026 test)** and **0.3009 (majority baseline)**. The dashboard source contains those exact numbers as **fallback constants** if evaluation audit JSON is absent. These figures are therefore **not independently verified** by the supplied portfolio assets. Confirm against actual audit artifacts before presenting them as research findings.
+- The evaluation screenshot displays F1 values of **0.3931 (2025 validation)**, **0.3708 (2026 test)** and **0.3009 (majority baseline)**. The dashboard source contains those exact numbers as **fallback constants** if evaluation audit JSON is absent. The three values now match the author-supplied audit records; see [model evaluation](../MODEL_EVALUATION.md). The model and metrics have not been independently reproduced.
 - UI counts, confidence scores and prediction labels are not evidence of investment profitability or predictive accuracy.
 - Original screenshots remain in the author's own workspace; this portfolio contains content-area crops for readability.
