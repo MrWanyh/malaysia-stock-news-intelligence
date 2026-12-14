@@ -27,3 +27,26 @@ evaluation_2026/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Secrets and credentials
+.streamlit/secrets.toml
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# AI model weights and checkpoints
+*.pt
+*.pth
+*.safetensors
+pytorch_model.bin
+checkpoints/
+
+# Additional caches and temporary files
+.cache/
+cache/
+.pytest_cache/
+.mypy_cache/
+.huggingface/
+*.tmp
+*.bak
